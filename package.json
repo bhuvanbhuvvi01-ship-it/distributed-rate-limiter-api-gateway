@@ -1,0 +1,25 @@
+{
+  "name": "distributed-rate-limiter-api-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant API gateway with distributed Redis/Lua rate limiting (token bucket, sliding window, fixed window), API key management and a live throttling dashboard.",
+  "workspaces": [
+    "apps/gateway",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:gateway": "npm run dev --workspace apps/gateway",
+    "dev:upstream": "npm run dev:upstream --workspace apps/gateway",
+    "dev:web": "npm run dev --workspace apps/web",
+    "db:migrate": "npm run db:migrate --workspace apps/gateway",
+    "seed": "npm run seed --workspace apps/gateway",
+    "loadtest": "npm run loadtest --workspace apps/gateway --",
+    "lint": "npm run lint --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
